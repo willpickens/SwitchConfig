@@ -11,9 +11,19 @@ The first version targets the **Netgear M4250** series (AV Line). It runs entire
 - **Port map**: a front-panel view of the selected switch, ports laid out like the hardware (odd on top, even below, grouped by port type) and colored by their untagged VLAN, with a stripe showing tagged VLANs. Click, drag or Shift/⌘-click to select ports, then set mode, access/native VLAN and tagged VLANs for all of them at once. Or click a VLAN to "paint" access ports by clicking or dragging across them.
 - **Per-port setup**: access / trunk / disabled, native VLAN, tagged VLANs, VLAN 1 participation, descriptions, and PTP / AVB / MTU 1500 extras derived from each VLAN's template (overridable per port).
 - **Generated startup config** per switch, including the AV UI comment blocks so the switch's AV UI recognizes the profiles. Download one or all, or copy to the clipboard.
-- **Save / load** projects as JSON; work is also kept in the browser's local storage.
+- **Checks** before anything leaves the page: invalid, duplicate or overlapping IP addresses, invalid VLAN IDs, and the AV templates' own rules (Avid S6L on VLAN 1 only and alone, DICENTIS and Basalte never on VLAN 1, Poly StudioNet alone on the switch, Allen & Heath and Basalte layer 2 only). Download and copy ask for confirmation while there are errors.
+- **Projects** are saved in the browser, several at once, and each tab can have a different one open. Two tabs on the same project stay in sync. Export and import as `.json`; importing opens a new project and never overwrites the current one.
+- **Download all switches** as one `.zip`.
 
 Not generated: users, SNMP, HTTP/SSH and NTP settings. Test a generated config on one switch before rolling it out.
+
+## Tests
+
+```bash
+node tests/run.mjs
+```
+
+No dependencies. The tests load `index.html` in a sandbox, check the fixes and rules above, and compare generated configs against snapshots in `tests/expected/`. One test compares the VLAN and port lines with a real M4250 config made by the switch's own AV UI (`tests/reference/`, with users, passwords and SNMP removed). After an intended change to the output, run `node tests/run.mjs --update` and review the diff. GitHub Actions runs the tests on every push.
 
 ## Roadmap
 
