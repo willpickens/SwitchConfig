@@ -169,6 +169,12 @@ test('bad, clashing and overlapping addresses are flagged', () => {
   rule(S => { S.sw[0].oob.gw = '10.0.0.1' }, /outside the OOB subnet/, 'warn');
   const c = fresh(); c.T.S.sw.push(JSON.parse(JSON.stringify(c.T.S.sw[0]))); c.T.S.sw[1].name = 'AV-SW2';
   assert.ok(errs(c).some(m => /192\.168\.1\.2 is used more than once/.test(m)));
+  // Switches may share an OOB address, since the OOB port is only reached directly...
+  c.T.S.sw.forEach((w, i) => { w.mgmt.ip = '192.168.1.' + (2 + i); w.oob = { ip: '169.254.100.100', mask: '255.255.0.0', gw: '0.0.0.0' } });
+  assert.ok(!errs(c).some(m => /used more than once/.test(m)), errs(c));
+  // ...but not one another switch uses for management.
+  c.T.S.sw[1].mgmt.ip = '169.254.100.100'; c.T.S.sw[1].mgmt.mask = '255.255.0.0';
+  assert.ok(errs(c).some(m => /169\.254\.100\.100 is used more than once/.test(m)), errs(c));
   // Export asks before writing a config with errors.
   c.answer = false; c.copyWorks = true; const btn = { textContent: 'Copy' }; c.T.cp(btn);
   assert.equal(btn.textContent, 'Copy'); assert.match(c.confirms.at(-1), /Export anyway/);

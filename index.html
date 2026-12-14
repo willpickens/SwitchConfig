@@ -242,7 +242,7 @@ function check(){const R=[],E=(m,s)=>R.push({lvl:'err',m,s}),W=(m,s)=>R.push({lv
    if(!isMask(mask)){E(what+': “'+mask+'” is not a valid subnet mask.',k);return}
    const m=ip2n(mask),h=(~m)>>>0;
    if(h>1&&((a&h)>>>0==0||(a&h)>>>0==h))E(what+': '+ip+' is the network or broadcast address of its subnet, not a usable host address.',k);
-   nets.push({what,n:(a&m)>>>0,m});(where[ip.trim()]=where[ip.trim()]||[]).push(w.name+' '+what)};
+   nets.push({what,n:(a&m)>>>0,m});(where[ip.trim()]=where[ip.trim()]||[]).push({at:w.name+' '+what,oob:what=='OOB IP'})};
   if(!isDhcp(w))net(w.mgmt.ip,w.mgmt.mask,'Management IP');
   if(w.oob.ip){net(w.oob.ip,w.oob.mask,'OOB IP');const g=(w.oob.gw||'0.0.0.0').trim();
    if(badIP(g))E('OOB gateway: “'+g+'” is not a valid IP address.',k);
@@ -255,7 +255,8 @@ function check(){const R=[],E=(m,s)=>R.push({lvl:'err',m,s}),W=(m,s)=>R.push({lv
    if(((x.n&y.m)>>>0)===y.n||((y.n&x.m)>>>0)===x.n)E(x.what+' and '+y.what+' are in overlapping subnets.',k)}
   const long=w.ports.map((p,i)=>pdesc(p).length>64?S.prefix+(i+1):null).filter(Boolean);
   if(long.length)W('Description'+(long.length>1?'s':'')+' longer than 64 characters will be cut on '+long.join(', ')+'.',k)});
- Object.entries(where).forEach(([ip,a])=>{if(a.length>1)E(ip+' is used more than once: '+a.join(', ')+'.')});
+ // The OOB port is only reached by plugging in directly, so switches may share an OOB address.
+ Object.entries(where).forEach(([ip,a])=>{if(a.length>1&&!a.every(x=>x.oob))E(ip+' is used more than once: '+a.map(x=>x.at).join(', ')+'.')});
  const nm={};S.sw.forEach(w=>{nm[w.name]=(nm[w.name]||0)+1});Object.entries(nm).forEach(([n,c])=>{if(c>1)W(c+' switches are named “'+n+'”.')});
  return R}
 function checksCard(iss){return `<div class="card" id="checks"><h2>Checks</h2>${iss.length?`<ul class="iss">${iss.map(x=>`<li class="${x.lvl}"><b>${x.lvl=='err'?'Error':'Warning'}</b>${x.s!=null?' · '+esc(S.sw[x.s].name):''}: ${esc(x.m)}</li>`).join('')}</ul>`:'<p class="ok">✓ No problems found.</p>'}</div>`}
