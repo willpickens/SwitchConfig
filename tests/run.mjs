@@ -40,7 +40,7 @@ function app({ local = store(), project } = {}) {
   vm.createContext(ctx);
   vm.runInContext(JS + `
 ;globalThis.T={get S(){return S},set S(v){S=v},gen,migrate,vEdit,vDel,setProf,check,zip,clean,shape,init,
- render,loadJ,openP,listP,pSet,cp,remap,get LASTK(){return LASTK}};`, ctx);
+ render,loadJ,openP,listP,pSet,cp,remap,parseCfg,impNew,impAdd,diff,dlines,get PEND(){return PEND},get LASTK(){return LASTK}};`, ctx);
   return ctx;
 }
 const fresh = () => app(); // a new tab with an empty browser starts on a fresh project
@@ -240,6 +240,167 @@ test('copy reports success, or selects the text when the browser blocks it', () 
   c.copyWorks = true; c.T.cp(btn); assert.equal(btn.textContent, 'Copied ✓');
   const btn2 = { textContent: 'Copy' };
   c.copyWorks = false; c.T.cp(btn2); assert.match(btn2.textContent, /blocked/); assert.ok(c.selected);
+});
+
+// ---------- Importing switch configs ----------
+const importCfg = (c, text, name = 'switch.cfg', how = 'impNew') => {
+  c.T.loadJ({ files: [{ name, text }], value: '' });
+  assert.ok(c.T.PEND, 'nothing waiting to import: ' + c.alerts.join(' | '));
+  c.T[how]();
+};
+for (const f of ['av-over-ip.json', 'avb-reference.json']) {
+  test('round trip: importing a generated config regenerates it exactly (' + f + ')', () => {
+    const src = app(); src.T.S = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures', f), 'utf8')); src.T.migrate();
+    for (const w of src.T.S.sw) {
+      const g = src.T.gen(w), c = app();
+      importCfg(c, g, w.name + '-startup-config.cfg');
+      const back = c.T.S.sw[0];
+      assert.equal(back.model, w.model);
+      assert.deepEqual(plain(c.T.parseCfg(g, 'x').sw.src.warn), []);
+      assert.equal(c.T.gen(back), g, w.name + ' changed on the round trip');
+      assert.deepEqual(plain(c.T.diff(c.T.dlines(g), c.T.dlines(c.T.gen(back))).filter(o => o[0])), []);
+    }
+  });
+}
+
+// A real AV UI config shape, with fake secrets and settings SwitchConfig doesn't manage.
+const REAL = fs.readFileSync(path.join(ROOT, 'tests/reference/m4250-26g4f-avb.cfg'), 'utf8')
+  .replace(/^vlan database/m, '!vlan:1{"color":"#000000","profileName":"Default","profileType":"Data", "vlanType":1}\n!vlan:3{"color":"#F8B306","profileName":"AVB","profileType":"Audio Video AVB", "vlanType":1}\n!System Description "M4250-26G4F-PoE+ 26x1G PoE+ 300W and 4xSFP Managed Switch, 13.0.4.7"\nvlan database')
+  .replace(/^vlan routing 1 1\nexit\n/m, 'vlan routing 1 1\nexit\nip http port 49151\nconfigure\nno mvrp include factory-default-vlan\nmvrp\nusername "admin" password $6$FAKE encryption-type sha512 level 15 encrypted\nline console\nexit\nsnmp-server user "admin" DefaultWrite auth-sha512-key FAKEKEY\nno switchport mode auto\nclassofservice trust dot1p\ndot1as\nmmrp\nmsrp\n')
+  .replace(/^(interface 0\/\d+)$/gm, '$1\nno poe')
+  + 'interface vlan 1\nrouting\nip address dhcp\nexit\nrouter rip\nexit\nexit\n';
+
+test('importing a real AV UI config reads its VLANs, ports and addresses', () => {
+  const c = app(); importCfg(c, REAL, 'M4250 AVB startup-config.cfg');
+  const S = c.T.S, w = S.sw[0], p = n => w.ports[n - 1];
+  assert.equal(w.model, 'M4250-26G4F-PoE+');
+  assert.deepEqual(plain(S.vlans.map(v => [v.id, v.name, v.tpl, v.color])), [[3, 'AVB', 'Audio Video AVB', '#F8B306']]);
+  assert.equal(S.v1tpl, 'Default');
+  assert.deepEqual(plain([p(1).mode, p(1).vlan, p(1).v1]), ['access', 3, 'auto']);
+  assert.deepEqual(plain([p(2).mode, p(2).vlan, p(2).v1]), ['access', 3, 'exclude']);
+  assert.deepEqual(plain([p(13).mode, p(13).vlan]), ['access', 1]);
+  assert.deepEqual(plain([p(21).mode, p(21).vlan, p(21).tag]), ['trunk', 1, [1, 3]]);
+  assert.equal(w.mgmt.ip, 'dhcp');
+  assert.deepEqual(errs(c), []);
+  assert.deepEqual(plain(w.src.warn), []);
+});
+test('settings SwitchConfig does not manage are carried over once, in place', () => {
+  const c = app(); importCfg(c, REAL); const w = c.T.S.sw[0], g = c.T.gen(w), count = re => (g.match(re) || []).length;
+  assert.equal(count(/^username "admin" password \$6\$FAKE/gm), 1);
+  assert.equal(count(/^snmp-server user "admin"/gm), 1);
+  assert.equal(count(/^ip http port 49151$/gm), 1);
+  assert.equal(count(/^no poe$/gm), 30);
+  assert.match(g, /interface 0\/7\n[^]*?no poe\nexit/);
+  assert.match(g, /interface vlan 1\nrouting\nip address dhcp\nexit\nrouter rip\nexit\nexit$/);
+  assert.doesNotMatch(g, /ip management vlan/);
+  const glob = g.split('\nconfigure\n')[1].split('\ninterface ')[0]; // global section only; ports repeat mvrp/dot1as
+  for (const l of ['mvrp', 'dot1as', 'classofservice trust dot1p', 'no switchport mode auto']) assert.equal((glob.match(new RegExp('^' + l + '$', 'gm')) || []).length, 1, l);
+  // Without carry-over they are gone.
+  w.keepOn = false; const g2 = c.T.gen(w);
+  assert.doesNotMatch(g2, /username|snmp-server user|no poe|router rip/);
+  // Port blocks still match the real file, apart from SwitchConfig's own additions.
+  const ref = blocks(REAL), got = blocks(g);
+  const extra = l => l == 'service-policy in POLICY_AV' || l.startsWith('description ') || l == 'mrp leavetime 500' || l == 'vlan participation auto 1' || l == 'no poe';
+  for (const k of Object.keys(ref)) assert.deepEqual(got[k].filter(l => !extra(l)), ref[k].filter(l => l != 'no poe'), k);
+});
+test('editing an imported switch changes only what was edited', () => {
+  const c = app(); importCfg(c, REAL); const w = c.T.S.sw[0], before = c.T.gen(w);
+  w.ports[12].vlan = 3; // port 13 onto the AVB VLAN
+  const ch = plain(c.T.diff(c.T.dlines(before), c.T.dlines(c.T.gen(w))).filter(o => o[0]));
+  assert.ok(ch.every(o => o[0] == 1), 'lines were removed: ' + JSON.stringify(ch));
+  assert.ok(ch.some(o => o[1] == 'vlan pvid 3'));
+});
+test('the diff hides lines that only moved inside a block, but never a change between ports', () => {
+  const c = app(); importCfg(c, REAL); const w = c.T.S.sw[0], before = c.T.gen(w);
+  const d0 = plain(c.T.diff(c.T.dlines(REAL), c.T.dlines(before)));
+  assert.ok(!d0.some(o => o[0] == -1 && /username|snmp-server user|no poe/.test(o[1])), 'carried-over lines shown as removed');
+  Object.assign(w.ports[1], { vlan: 1 }); Object.assign(w.ports[12], { vlan: 3, v1: 'exclude' });
+  const d = plain(c.T.diff(c.T.dlines(before), c.T.dlines(c.T.gen(w))));
+  assert.ok(d.some(o => o[0] == -1 && o[1] == 'vlan pvid 3'), 'removal from port 2 hidden');
+  assert.ok(d.some(o => o[0] == 1 && o[1] == 'vlan pvid 3'), 'addition to port 13 hidden');
+});
+test('importing into an existing project merges VLANs and reports conflicts', () => {
+  const c = app(); c.T.S.vlans.push({ id: 3, name: 'Other', tpl: 'Data', color: '#123456' });
+  const n = c.T.S.sw.length; importCfg(c, REAL, 'avb.cfg', 'impAdd');
+  assert.equal(c.T.S.sw.length, n + 1);
+  assert.equal(c.T.S.cur, n);
+  assert.equal(c.T.S.vlans.find(v => v.id == 3).name, 'Other');
+  assert.ok(c.T.S.sw[n].src.warn.some(m => /VLAN 3 is “AVB”.*project’s settings are used/.test(m)));
+});
+test('ports the file treats differently are reported, not silently changed', () => {
+  const t = 'vlan database\nvlan 10,20\nexit\nconfigure\ninterface 0/1\nvlan pvid 10\nvlan participation include 10,20\nexit\ninterface 0/12\nexit\nexit\n';
+  const r = app().T.parseCfg(t, 'odd.cfg');
+  assert.equal(r.sw.model, 'M4250-10G2F-PoE+');
+  assert.ok(r.sw.src.warn.some(m => /doesn’t say which model/.test(m)));
+  assert.ok(r.sw.src.warn.some(m => /0\/1 was also an untagged member of VLAN 20/.test(m)));
+  assert.ok(r.sw.src.warn.some(m => /No management address/.test(m)));
+});
+test('a file that is not a config is refused and changes nothing', () => {
+  const c = app(), before = JSON.stringify(c.T.S);
+  c.T.loadJ({ files: [{ name: 'notes.txt', text: 'hello\nworld' }], value: '' });
+  assert.equal(c.T.PEND, null);
+  assert.equal(JSON.stringify(c.T.S), before);
+  assert.match(c.alerts[0], /notes\.txt: it doesn’t look like a switch startup-config/);
+});
+
+// ---------- SSH, Telnet and SNMP for every switch ----------
+const section = (g, from, to) => g.split(from)[1].split(to)[0];
+test('SSH and Telnet lines go before "configure" on every switch', () => {
+  const c = app(); c.T.S.sw.push(JSON.parse(JSON.stringify(c.T.S.sw[0]))); c.T.S.sw[1].name = 'AV-SW2'; c.T.S.sw[1].mgmt.ip = '192.168.1.3';
+  Object.assign(c.T.S.access, { ssh: 'on', sshPort: '2222', sshTimeout: '30', telnet: 'off' });
+  for (const w of c.T.S.sw) {
+    const pre = section(c.T.gen(w), '\nvlan database\n', '\nconfigure\n');
+    assert.match(pre, /\nexit\nip ssh server enable\nip ssh port 2222\nsshcon timeout 30\nno ip telnet server enable$/);
+  }
+  c.T.S.access.sshPort = '22'; c.T.S.access.sshTimeout = '5';
+  assert.doesNotMatch(c.T.gen(c.T.S.sw[0]), /ip ssh port|sshcon timeout/); // defaults aren't written
+  c.T.S.access.ssh = 'off'; assert.match(c.T.gen(c.T.S.sw[0]), /^no ip ssh server enable$/m);
+  assert.ok(warns(c).some(m => /SSH and Telnet are both disabled/.test(m)));
+  c.T.S.access.ssh = ''; c.T.S.access.telnet = '';
+  assert.doesNotMatch(c.T.gen(c.T.S.sw[0]), /ip ssh|telnet/); // "leave unchanged" writes nothing
+});
+test('SNMP communities, traps, location and contact are written in global config', () => {
+  const c = app();
+  Object.assign(c.T.S.access, { snmp: true, location: 'FOH rack', contact: 'AV "team"', comms: [{ name: 'av-mon', acc: 'ro' }, { name: 'av-admin', acc: 'rw' }], traps: [{ ip: '10.99.0.50', comm: 'av-mon' }] });
+  c.T.migrate();
+  const g = section(c.T.gen(c.T.S.sw[0]), '\nconfigure\n', '\nno switchport mode auto\n');
+  assert.match(g, /snmp-server sysname "AV-SW1"\nsnmp-server location "FOH rack"\nsnmp-server contact "AV 'team'"\nsnmp-server community av-mon ro\nsnmp-server community av-admin rw\nsnmp-server host 10\.99\.0\.50 traps version 2 av-mon$/);
+  assert.ok(warns(c).some(m => /av-admin” can change switch settings/.test(m)));
+  assert.deepEqual(errs(c), []);
+});
+test('bad SNMP and SSH settings are errors', () => {
+  const rule = (a, re) => { const c = app(); Object.assign(c.T.S.access, a); assert.ok(errs(c).some(m => re.test(m)), re + ': ' + errs(c)) };
+  rule({ snmp: true, comms: [{ name: 'has space', acc: 'ro' }] }, /1–30 characters with no spaces/);
+  rule({ snmp: true, comms: [{ name: 'x'.repeat(31), acc: 'ro' }] }, /1–30 characters/);
+  rule({ snmp: true, comms: [{ name: 'a', acc: 'ro' }, { name: 'a', acc: 'rw' }] }, /listed twice/);
+  rule({ snmp: true, traps: [{ ip: '10.0.0.999', comm: 'x' }] }, /trap receiver .* not a valid IP/);
+  rule({ ssh: 'on', sshPort: '70000' }, /SSH port must be/);
+  rule({ ssh: 'on', sshTimeout: '0' }, /idle timeout must be/);
+  const c = app(); Object.assign(c.T.S.access, { snmp: true, comms: [{ name: 'public', acc: 'ro' }] });
+  assert.ok(warns(c).some(m => /well-known default/.test(m)));
+});
+test('switch names are cut to the 31 characters the M4250 allows', () => {
+  const c = app(); c.T.S.sw[0].name = 'A'.repeat(40);
+  assert.match(c.T.gen(c.T.S.sw[0]), new RegExp('snmp-server sysname "' + 'A'.repeat(31) + '"\\n'));
+  assert.ok(warns(c).some(m => /longer than 31 characters/.test(m)));
+});
+test('project SSH/SNMP settings replace the matching carried-over lines, and keep the rest', () => {
+  const file = REAL.replace('ip http port 49151\n', 'ip http port 49151\nno ip ssh server enable\nip telnet server enable\n')
+    .replace('no switchport mode auto\n', 'snmp-server community public ro\nsnmp-server location "Old"\nno switchport mode auto\n');
+  const c = app(); importCfg(c, file); const w = c.T.S.sw[0];
+  let g = c.T.gen(w); // nothing set in the project: the file's own lines stay
+  assert.match(g, /^no ip ssh server enable$/m); assert.match(g, /^snmp-server community public ro$/m);
+  Object.assign(c.T.S.access, { ssh: 'on', snmp: true, comms: [{ name: 'av-mon', acc: 'ro' }] });
+  g = c.T.gen(w);
+  assert.doesNotMatch(g, /no ip ssh server enable|community public|location "Old"/);
+  assert.match(g, /^ip ssh server enable$/m); assert.match(g, /^snmp-server community av-mon ro$/m);
+  assert.match(g, /^ip telnet server enable$/m); // Telnet left unchanged, so the file's line stays
+  assert.match(g, /^snmp-server user "admin"/m); // SNMPv3 users are not managed: kept
+  assert.match(g, /^username "admin"/m);
+});
+test('old projects without management settings load with everything left unchanged', () => {
+  const c = app(), o = JSON.parse(JSON.stringify(c.T.S)); delete o.access; c.T.S = o; c.T.migrate();
+  assert.deepEqual(plain(c.T.S.access), { ssh: '', sshPort: 22, sshTimeout: 5, telnet: '', snmp: false, location: '', contact: '', comms: [], traps: [] });
 });
 
 // ---------- 15. Generated configs ----------

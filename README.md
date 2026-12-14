@@ -14,6 +14,8 @@ The first version targets the **Netgear M4250** series (AV Line). It runs entire
 - **Checks** before anything leaves the page: invalid, duplicate or overlapping IP addresses, invalid VLAN IDs, and the AV templates' own rules (Avid S6L on VLAN 1 only and alone, DICENTIS and Basalte never on VLAN 1, Poly StudioNet alone on the switch, Allen & Heath and Basalte layer 2 only). Download and copy ask for confirmation while there are errors.
 - **Projects** are saved in the browser, several at once, and each tab can have a different one open. Two tabs on the same project stay in sync. Export and import as `.json`; importing opens a new project and never overwrites the current one.
 - **Download all switches** as one `.zip`.
+- **Import a switch's startup-config** (`.cfg`, several at once) to view and update it: VLANs, AV templates, ports, trunks, addresses and the model are read into the editor, as a new project or added to the current one. Settings SwitchConfig doesn't manage (user accounts, SNMPv3 users, PoE, spanning tree…) are carried over unchanged, so loading the updated file doesn't wipe them. A **Changes from the imported file** view shows exactly which lines the updated config adds or removes.
+- **Management access for all switches**: enable or disable SSH (port, idle timeout) and Telnet, and set SNMP v1/v2c communities, trap receivers, location and contact. "Leave unchanged" writes nothing. Commands follow NETGEAR's [M4250 CLI manual](https://docs.enterprise.netgear.com/en/switches/fully-managed-switches/m4250/cli-manual/management-commands): SSH and Telnet are Privileged EXEC commands, so they're written before `configure`. SNMPv3 users aren't set here yet.
 
 Not generated: users, SNMP, HTTP/SSH and NTP settings. Test a generated config on one switch before rolling it out.
 
@@ -27,5 +29,6 @@ No dependencies. The tests load `index.html` in a sandbox, check the fixes and r
 
 ## Roadmap
 
-- Import an existing startup config
+- SNMPv3 users
+
 - Other switch families after the M4250

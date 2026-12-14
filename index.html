@@ -44,9 +44,15 @@ input.bad,select.bad{border-color:#c0392b;background:#c0392b1a}
 .note.err{background:#c0392b1a;border-color:#c0392b}.note button{margin-left:8px}
 .errb{color:#fff;background:#c0392b;border-radius:10px;padding:2px 9px;font-size:12px;text-decoration:none}
 header input{width:180px}
+.imp{margin-top:12px;padding:10px 12px;border:1px dashed var(--bd);border-radius:6px}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--tx);font-size:13px;margin:8px 0 2px}
+details summary{cursor:pointer;color:var(--ac);margin-top:8px;font-size:13px}
+.diff{font:12px ui-monospace,Menlo,monospace;max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:6px}
+.diff div{padding:0 10px;white-space:pre}.da{background:#2f855a2e}.dr{background:#c0392b2e}
+.diff .dh{background:var(--bg);color:var(--mu);padding:3px 10px;border-top:1px solid var(--bd)}
 </style></head><body>
 <header id="hdr"></header>
-<input type="file" id="lf" accept=".json,application/json" hidden onchange="loadJ(this)">
+<input type="file" id="lf" accept=".json,.cfg,.txt,.scr,application/json,text/plain" multiple hidden onchange="loadJ(this)">
 <main id="app"></main>
 <script>
 const TPLBLOCK="!<template>\n!{\n!  \"name\": \"Video with Q-SYS audio\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Video devices and their controller. Audio Q-SYS supported at the same time in the same VLAN. Supported devices include NVX, AMX, ZeeVee, Aurora, Base-IP, Kramer, Atlona, ATEN, Liberty, PIXELHUE,  Wyrestorm,  Yealink, Extron NAV, Dante AV, IPMX, SDVoE & etc. (1,500 MTU)\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": false,\n!  \"macfilter\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 26,\n!      \"priority\": 3\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 3,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Unite Audio\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"Unite Audio\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"Glidenet audio streaming. PCM, multichannel, ultra high definition,  and compressed bit-perfect audio over networks.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": false,\n!  \"MTU\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"G&D KVM-over-IP\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#082175\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Guntermann & Drunck KVM-over-IP Solutions.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"flowControl\": false,\n!  \"MTU\": false,\n!  \"macfilter\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Sennheiser TeamConnect Bar S - Single Domain Mode\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#037CC2\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Sennheiser TeamConnect Bar S in Single Domain Mode.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Default\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"Default\",\n!    \"modifiable\": false\n!  },\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true\n!}\n!{\n!  \"name\": \"BluOS AV\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#5C7E96\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect BluOS AV systems.  For quick auto detection and for ease of configuration.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 48,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 8,\n!      \"priority\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 2,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Kramer AV\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#8205B4\",\n!    \"modifiable\": false\n!  },\n!  \"description\": \"To connect Kramer AV over IP solutions for audio and video distribution over up to 4 different VLANs (video, control, audio, and aux). \",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Audio Genelec Smart IP\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"Audio Genelec Smart IP\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#00865B\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Genelec Smart IP active PoE+ loudspeakers and various control systems.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Video with AES67 audio\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Video devices and their controller. Audio AES67 supported at the same time in the same VLAN. Supported devices include NVX, AMX, ZeeVee, Aurora, Base-IP, Kramer, Atlona, ATEN, CYP, Liberty, PIXELHUE, Visionary, Wyrestorm, Yealink, Extron NAV, Dante AV, Muxlab, Netvio, VuWall, IPMX, SDVoE & etc.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Pharos Lighting Control\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#0080ff\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Pharos Control Devices (management).\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": false,\n!  \"MTU\": true\n!}\n!{\n!  \"name\": \"Nice Home Management\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"Nice AV Network\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#081855\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Nice Home Management systems, including IPD Dante with either Unicast or Multicast configurations. For quick auto detection and ease of configuration.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": true,\n!  \"storm\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Blustream Multicast\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"Blustream Multicast\",\n!    \"modifiable\": false\n!  },\n!  \"color\": {\n!    \"value\": \"#2F7EC2\",\n!    \"modifiable\": false\n!  },\n!  \"description\": \"Works with all Blustream Multicast Video over IP product, including those that feature Dante / AES67\",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"PTP\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Avid S6L\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"Avid VENUE | S6L\",\n!    \"modifiable\": true\n!  },\n!  \"vlanNum\": {\n!    \"value\": 1,\n!    \"modifiable\": false\n!  },\n!  \"color\": {\n!    \"value\": \"#7826E7\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Avid VENUE | S6L Live Sound Ethernet AVB ports A or B. This is a one VLAN solution only, on the M4250 or M4350 switches supporting AVB. Applicable to VLAN 1 only, and no other VLAN is permitted on that switch.\",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"dot1asClock1Priority\": {\n!    \"priority\": 10,\n!    \"modifiable\": false\n!  },\n!  \"dot1asClock2Priority\": {\n!    \"priority\": 20,\n!    \"modifiable\": false\n!  },\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Lighting\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect sACN, Art-Net, and MA-Net3 network devices, for controlling lighting equipment.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"storm\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Crestron DigitalMedia AV Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#0099DB\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Crestron DM NVX (video), Crestron DM NAX (audio), Crestron cameras (NDI), PCs, and other Crestron Control network devices.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": false,\n!  \"poe\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"BirdDog AV Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"BirdDog\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#22B24C\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect BirdDog AV systems. For quick auto detection and for ease of configuration.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": false,\n!  \"macfilter\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Audio Q-SYS\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio Q-SYS devices and their controller\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": false,\n!  \"macfilter\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 26,\n!      \"priority\": 3\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 3,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Data\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect PCs and other Control network devices. CobraNet is supported in a VLAN other than VLAN 1.\",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true\n!}\n!{\n!  \"name\": \"Video with Dante audio\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Video devices and their controller. Audio Dante supported at the same time in the same VLAN. Supported devices include NVX, AMX, ZeeVee, Aurora, Base-IP, Kramer, Atlona, ATEN, CYP, Liberty, PIXELHUE, Visionary, Wyrestorm, Yealink, Extron NAV, Dante AV, Muxlab, Netvio, VuWall, IPMX, SDVoE & etc.\",\n!  \"multicast\": {\n!    \"queryInterval\": 31,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 48,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 8,\n!      \"priority\": 2\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 2,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Audio Video AVB MILAN with Dante PTPv1 PTPv2 or AES67\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio Video AVB and Dante or AES67 devices and their respective controllers in the same VLAN. Limitations: MTU is 1500 by default and PTP-TC is not configurable on that VLAN.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": true,\n!  \"MTU\": false,\n!  \"storm\": false,\n!  \"dot1asClock1Priority\": {\n!    \"priority\": 248,\n!    \"modifiable\": true\n!  },\n!  \"dot1asClock2Priority\": {\n!    \"priority\": 248,\n!    \"modifiable\": true\n!  },\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Audio Video AVB\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio Video AVB devices and their controller.\",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"AVB\": true,\n!  \"MTU\": false,\n!  \"dot1asClock1Priority\": {\n!    \"priority\": 248,\n!    \"modifiable\": true\n!  },\n!  \"dot1asClock2Priority\": {\n!    \"priority\": 248,\n!    \"modifiable\": true\n!  },\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Audio Audio-Technica\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#000001\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"For connecting Audio-Technica Commercial Audio microphones, speakers, digital mixers, and wireless systems.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"flowControl\": false,\n!  \"MTU\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Audio Video AVB MILAN\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio Video AVB MILAN devices and their controller.\",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"AVB\": true,\n!  \"MTU\": false,\n!  \"dot1asClock1Priority\": {\n!    \"priority\": 248,\n!    \"modifiable\": true\n!  },\n!  \"dot1asClock2Priority\": {\n!    \"priority\": 248,\n!    \"modifiable\": true\n!  },\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Video NDI4\",\n!  \"custom\": false,\n!  \"description\": \"To connect NDI Version 4 (mTCP) video devices and cameras. Supported devices include AVer, Avonic, BirdDog, Bolin, Canon, JVC, Kiloview, Lumens, Magewell, Ross, Panasonic, PTZOptics, Sony, Vizrt, etc.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Waves Soundgrid\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio SoundGrid devices and their controllers.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Sonos\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect the Sonos smart home sound system.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 48,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 8,\n!      \"priority\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 2,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    }\n!  ],\n!  \"Sonos\": true\n!}\n!{\n!  \"name\": \"Audio Dante\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio Dante devices and their controller. Supported devices include Audinate, AED, Biamp, Bose, Genelec, Harman, RTS, Sennheiser, Shure, Trinnov Audio, Waves, etc.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": true,\n!  \"storm\": false,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 48,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 8,\n!      \"priority\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 2,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"URC Automation\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"URC Automation\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#00649b\",\n!    \"modifiable\": false\n!  },\n!  \"description\": \"To connect URC Automation HDA devices and their controller\",\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"dot1asClock1Priority\": {\n!    \"priority\": 255,\n!    \"modifiable\": false\n!  },\n!  \"dot1asClock2Priority\": {\n!    \"priority\": 255,\n!    \"modifiable\": false\n!  },\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"HARMAN Professional AV Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"HARMAN Professional AV Network\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#0073AE\",\n!    \"modifiable\": false\n!  },\n!  \"description\": \"For connecting HARMAN Professional product lines together, advanced using auto detection of devices.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"AUDAC Audio and Control Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#D9A653\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect AUDAC devices and AUDAC devices requiring separation of audio and control traffic into different VLANs. Compatible with Dante and AES67.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"ETC Lighting\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"ETC Lighting\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#00aeef\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect ETC lighting and control devices.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"storm\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Allen & Heath gigaACEGX\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"A&H\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect two audio devices from Allen & Heath in a Layer 2 VLAN only, across one or multiple switches. Supported protocols include gigaACE and GX.\",\n!  \"network\": false,\n!  \"dhcpServer\": false,\n!  \"STP\": false,\n!  \"LLDP\": false,\n!  \"ISDP\": false,\n!  \"storm\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"AVoIP Lightware AV network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"AVoIP Lightware AV network\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#C4161C\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Lightware AVoIP endpoints and their control devices from the UBEX product family.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Video\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Video devices and their controller. Audio can be sent and received using another VLAN tag in another profile simultaneously. Supported devices include NVX, AMX, ZeeVee, Aurora, Base-IP, Kramer, Atlona, ATEN, CYP, Liberty, PIXELHUE, Visionary, Wyrestorm, Yealink,Extron NAV, Dante AV, Muxlab, Netvio, VuWall, IPMX, SDVoE & etc.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Audio AES67\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect IP Audio AES67 InterComm devices and their controller. This profile enables PTP TC. This IEEE 1588 (section 10 and 11.5) PTPv2 Transparent Clock (TC) 1-Step End-to-End feature is updating the residence time of the PTPv2 packets from ingress to egress in the switch using the \\\"Sync\\\" & \\\"Delay_Req\\\" fields. PTP TC is required by the Intercomm AES67 applications.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Audio Basalte Multiroom\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"For connecting IP Basalte Plano, Aalto and Ceilo Speaker systems and controller.\",\n!  \"network\": false,\n!  \"dhcpServer\": false,\n!  \"rule\": {\n!    \"vlanDeny\": [1]\n!  },\n!  \"multicast\": {\n!    \"igmp\": false,\n!    \"igmpPlug\": false\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": true,\n!  \"storm\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"DICENTIS Conference system\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#467B79\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"DICENTIS Conference system equipment with RPVSTP and IGMP support.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"flowControl\": false,\n!  \"MTU\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"AJA AV Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#009ddc\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect AJA Dante AV systems.  For quick auto detection and for ease of configuration.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": false,\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 48,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 8,\n!      \"priority\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 2,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"NUCLEUS Converged AV Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"NUCLEUS\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#055071\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect EvertzAV NUCLEUS Session Manager and UXP gateways on a single converged network.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Visionary AV Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#4381CF\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Visionary AV systems. For quick auto detection and for ease of configuration.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"macfilter1\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Video NDI5 with Dante,Q-Sys or AES67 audio\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"description\": \"To connect NDI Version 5 and Version 6 (RUDP) video devices and cameras. Audio Dante, Q-SYS or AES67 is supported at the same time in the same VLAN. Supported devices include AVer, Avonic, BirdDog, Bolin, Canon, JVC, Kiloview, Lumens, Magewell, Ross, Panasonic, PTZOptics, Sony, Vizrt, etc.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": false,\n!  \"macfilter\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 26,\n!      \"priority\": 3\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 3,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Pharos Lighting Data\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#004080\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Pharos Lighting Devices (data - lighting).\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"PTP\": false,\n!  \"storm\": false,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Shure Converged Audio and Control Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#B2FF33\",\n!    \"modifiable\": false\n!  },\n!  \"description\": \"To connect Shure devices requiring audio and control traffic on a single VLAN. Compatible with Dante, AES67, QSYS, and Biamp Dante devices.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": false,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Telos AllianceLivewire+ AES67\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"LiveWire+\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#F36C21\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"To connect Telos Alliance Livewire+ products and others that are AES67 compliant\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": true,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Visionary Advanced Multi-Domain\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#4381CF\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"This profile will allow you to configure video, audio, and expansion together\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"MTU\": true,\n!  \"macfilter1\": true,\n!  \"qos\": []\n!}\n!{\n!  \"name\": \"Shure Split Audio and Control Network\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"color\": {\n!    \"value\": \"#B2FF33\",\n!    \"modifiable\": false\n!  },\n!  \"description\": \"To connect Shure devices requiring separation of audio and control traffic into different VLANs. Compatible with Dante, AES67, QSYS, and Biamp Dante devices.\",\n!  \"multicast\": {\n!    \"queryInterval\": 30,\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": false,\n!  \"MTU\": false,\n!  \"qos\": [\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 34,\n!      \"priority\": 4\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 46,\n!      \"priority\": 5\n!    },\n!    {\n!      \"type\": 1,\n!      \"codePoint\": 56,\n!      \"priority\": 6\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 6,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 5,\n!      \"schedulerType\": 2\n!    },\n!    {\n!      \"type\": 2,\n!      \"priority\": 4,\n!      \"schedulerType\": 2\n!    }\n!  ]\n!}\n!{\n!  \"name\": \"Poly StudioNet Modular Room\",\n!  \"custom\": false,\n!  \"activation\": true,\n!  \"defaultName\": {\n!    \"name\": \"HP-Poly AV\",\n!    \"modifiable\": true\n!  },\n!  \"color\": {\n!    \"value\": \"#EB3C00\",\n!    \"modifiable\": true\n!  },\n!  \"description\": \"Connect HP Poly StudioNet Modular Room peripherals.\",\n!  \"multicast\": {\n!    \"igmp\": true,\n!    \"igmpPlug\": true\n!  },\n!  \"AVB\": false,\n!  \"PTP\": true,\n!  \"MTU\": true,\n!  \"qos\": []\n!}\n!</template>";
@@ -79,9 +85,11 @@ const PROFILES={
 function nports(m){return MODELS[m].segs.reduce((a,x)=>a+x[0],0)}
 function mkv(v,i){return{id:v[0],name:v[1],tpl:v[2],color:COL[i%COL.length]}}
 const VER=2;
-let S=null,LASTK=null,CONFLICT=null,NOTE='';
+let S=null,LASTK=null,CONFLICT=null,NOTE='',PEND=null;
 function nid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function init(){const vl=PROFILES['AV over IP'].map(mkv);return{ver:VER,id:nid(),name:'Untitled project',prefix:'0/',profile:'AV over IP',v1tpl:'Default',vlans:vl,sw:[mk('AV-SW1',DEF,vl[0].id)],cur:0}}
+function init(){const vl=PROFILES['AV over IP'].map(mkv);return{ver:VER,id:nid(),name:'Untitled project',access:accDefaults(),prefix:'0/',profile:'AV over IP',v1tpl:'Default',vlans:vl,sw:[mk('AV-SW1',DEF,vl[0].id)],cur:0}}
+// Management access applies to every switch. '' = leave unchanged (write nothing).
+function accDefaults(){return{ssh:'',sshPort:22,sshTimeout:5,telnet:'',snmp:false,location:'',contact:'',comms:[],traps:[]}}
 function dv(){return S&&S.vlans[0]?S.vlans[0].id:1}
 function mk(name,model,vid){const n=nports(model);vid=vid??dv();
  return{name,model,oob:{ip:'192.168.0.239',mask:'255.255.255.0',gw:'0.0.0.0'},mgmt:{ip:'192.168.1.2',mask:'255.255.255.0'},ifs:[],
@@ -95,6 +103,11 @@ function migrate(){
  // Files from before versioning: apply the old one-time clean-ups once, never again.
  if(!S.ver){if(S.prefix=='1/0/')S.prefix='0/';S.sw.forEach(w=>{if(w.oob&&w.oob.gw=='192.168.0.1')w.oob.gw='0.0.0.0'})}
  S.ver=VER;S.id=S.id||nid();S.name=clean(S.name)||'Untitled project';
+ const A=S.access=Object.assign(accDefaults(),S.access&&typeof S.access=='object'?S.access:{});
+ if(!['','on','off'].includes(A.ssh))A.ssh='';if(!['','on','off'].includes(A.telnet))A.telnet='';A.snmp=!!A.snmp;
+ A.comms=(Array.isArray(A.comms)?A.comms:[]).filter(c=>c&&typeof c=='object').map(c=>({name:String(c.name??''),acc:c.acc=='rw'?'rw':'ro'}));
+ A.traps=(Array.isArray(A.traps)?A.traps:[]).filter(t=>t&&typeof t=='object').map(t=>({ip:String(t.ip??''),comm:String(t.comm??'')}));
+ A.location=clean(A.location);A.contact=clean(A.contact);
  S.prefix=typeof S.prefix=='string'?S.prefix:'0/';
  S.v1tpl=TF[OLDN[S.v1tpl]||S.v1tpl]?(OLDN[S.v1tpl]||S.v1tpl):'Default';
  S.vlans.forEach((v,i)=>{v.id=+v.id;v.name=clean(v.name).slice(0,32)||'VLAN'+v.id;v.tpl=OLDN[v.tpl]||v.tpl;if(!TF[v.tpl])v.tpl='Data';if(!/^#[0-9a-f]{6}$/i.test(v.color||''))v.color=COL[i%COL.length]});
@@ -133,7 +146,7 @@ function hdrHTML(nerr){return `<h1>SwitchConfig <span class="mu">M4250</span></h
  <label style="margin:0">Project <select onchange="openP(this.value)">${listP().map(p=>`<option value="${esc(p.id)}" ${p.id==S.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
  <input value="${esc(S.name)}" title="Project name" onchange="S.name=clean(this.value)||'Untitled project';render()">
  <button onclick="newP()">New</button><button onclick="dupP()">Duplicate</button>
- <button onclick="saveJ()" title="Download this project as a .json file">Export</button><button onclick="document.getElementById('lf').click()" title="Open a .json project file as a new project">Import</button>
+ <button onclick="saveJ()" title="Download this project as a .json file">Export</button><button onclick="document.getElementById('lf').click()" title="Open a switch startup-config (.cfg) to view and update it, or a SwitchConfig project (.json)">Import</button>
  <button class="x" onclick="delP()">Delete</button>${nerr?`<a class="errb" href="#checks">${nerr} error${nerr>1?'s':''}</a>`:''}`}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function cur(){return S.sw[S.cur]}
@@ -210,15 +223,27 @@ function check(){const R=[],E=(m,s)=>R.push({lvl:'err',m,s}),W=(m,s)=>R.push({lv
  if(S.v1tpl=='Audio Basalte Multiroom')E('The Basalte Multiroom template can’t be used on VLAN 1. Put it on another VLAN.');
  const poly=uses('Poly StudioNet Modular Room');
  if(poly.length&&all.filter(v=>v.id!=1&&v.tpl!='Poly StudioNet Modular Room').length)E('Poly StudioNet dedicates the whole switch: its VLAN must be the only one besides VLAN 1.');
+ const A=S.access;
+ if(A.ssh=='on'){if(!(Number.isInteger(+A.sshPort)&&+A.sshPort>=1&&+A.sshPort<=65535))E('SSH port must be 1–65535.');
+  if(!(Number.isInteger(+A.sshTimeout)&&+A.sshTimeout>=1&&+A.sshTimeout<=160))E('SSH idle timeout must be 1–160 minutes.')}
+ if(A.ssh=='off'&&A.telnet=='off')W('SSH and Telnet are both disabled: the switches can only be managed from the web UI or the console port.');
+ if(A.telnet=='on')W('Telnet sends passwords unencrypted. Prefer SSH and disable Telnet.');
+ if(A.snmp){const cn={};
+  A.comms.forEach(c=>{if(commBad(c.name,30))E('SNMP community “'+c.name+'” must be 1–30 characters with no spaces or quotes.');
+   else{if(cn[c.name])E('SNMP community “'+c.name+'” is listed twice.');cn[c.name]=1;
+    if(/^(public|private)$/i.test(c.name))W('SNMP community “'+c.name+'” is a well-known default that anyone can guess.');
+    if(c.acc=='rw')W('SNMP community “'+c.name+'” can change switch settings. Use read only unless something needs to write.')}});
+  A.traps.forEach(t=>{if(badIP(t.ip))E('SNMP trap receiver “'+t.ip+'” is not a valid IP address.');if(commBad(t.comm,20))E('SNMP trap community for '+t.ip+' must be 1–20 characters with no spaces or quotes.')});
+  if(!A.comms.length&&!A.traps.length)W('SNMP is set but has no community or trap receiver, so nothing is written.')}
  const where={};
- S.sw.forEach((w,k)=>{const nets=[];
+ S.sw.forEach((w,k)=>{const nets=[];if(w.name.length>31)W('The switch name is longer than 31 characters and will be cut to “'+w.name.slice(0,31)+'”.',k);
   const net=(ip,mask,what)=>{const a=ip2n(ip);
    if(a==null){E(what+': “'+ip+'” is not a valid IP address.',k);return}
    if(!isMask(mask)){E(what+': “'+mask+'” is not a valid subnet mask.',k);return}
    const m=ip2n(mask),h=(~m)>>>0;
    if(h>1&&((a&h)>>>0==0||(a&h)>>>0==h))E(what+': '+ip+' is the network or broadcast address of its subnet, not a usable host address.',k);
    nets.push({what,n:(a&m)>>>0,m});(where[ip.trim()]=where[ip.trim()]||[]).push(w.name+' '+what)};
-  net(w.mgmt.ip,w.mgmt.mask,'Management IP');
+  if(!isDhcp(w))net(w.mgmt.ip,w.mgmt.mask,'Management IP');
   if(w.oob.ip){net(w.oob.ip,w.oob.mask,'OOB IP');const g=(w.oob.gw||'0.0.0.0').trim();
    if(badIP(g))E('OOB gateway: “'+g+'” is not a valid IP address.',k);
    else if(g!='0.0.0.0'&&!badIP(w.oob.ip)&&isMask(w.oob.mask)&&((ip2n(g)&ip2n(w.oob.mask))>>>0)!==((ip2n(w.oob.ip)&ip2n(w.oob.mask))>>>0))W('OOB gateway '+g+' is outside the OOB subnet.',k)}
@@ -236,9 +261,9 @@ function check(){const R=[],E=(m,s)=>R.push({lvl:'err',m,s}),W=(m,s)=>R.push({lv
 function checksCard(iss){return `<div class="card" id="checks"><h2>Checks</h2>${iss.length?`<ul class="iss">${iss.map(x=>`<li class="${x.lvl}"><b>${x.lvl=='err'?'Error':'Warning'}</b>${x.s!=null?' · '+esc(S.sw[x.s].name):''}: ${esc(x.m)}</li>`).join('')}</ul>`:'<p class="ok">✓ No problems found.</p>'}</div>`}
 function render(){
  persist();const sw=cur();SEL.forEach(i=>{if(i>=sw.ports.length)SEL.delete(i)});
- const iss=check();document.getElementById('hdr').innerHTML=hdrHTML(iss.filter(x=>x.lvl=='err').length);
+ const iss=check(),G=gen(sw);document.getElementById('hdr').innerHTML=hdrHTML(iss.filter(x=>x.lvl=='err').length);
  let h=(CONFLICT?`<div class="note err"><b>This project was deleted in another tab.</b> Changes here aren’t being saved. <button onclick="keepP()">Keep it</button><button onclick="closeP()">Close it</button></div>`:'')
-  +(NOTE?`<div class="note">${esc(NOTE)}</div>`:'');NOTE='';
+  +(NOTE?`<div class="note">${esc(NOTE)}</div>`:'')+pendHTML();NOTE='';
  h+=`<div class="card"><h2>Global VLAN profile (applies to all switches)</h2><div class="row">
  <div><label>Preset</label><select onchange="setProf(this.value)">${Object.keys(PROFILES).map(p=>`<option ${p==S.profile?'selected':''}>${p}</option>`).join('')}<option ${S.profile=='Custom'?'selected':''}>Custom</option></select></div>
  <div><label>Interface prefix</label><input class="s" value="${esc(S.prefix)}" onchange="S.prefix=this.value.trim();render()"></div>
@@ -250,17 +275,18 @@ function render(){
  <td><select onchange="vEdit(${i},'tpl',this.value)">${topts(v.tpl)}</select>${WARN[v.tpl]?`<div class="mu">${WARN[v.tpl]}</div>`:''}</td>
  <td><button class="x" onclick="vDel(${i})">✕</button></td></tr>`).join('')}</table>
  <button onclick="vAdd()">+ Add VLAN</button></div>
+ ${accHTML()}
  <div class="tabs">${S.sw.map((s,i)=>`<button class="${i==S.cur?'on':''}" onclick="S.cur=${i};SEL.clear();render()">${esc(s.name)}</button>`).join('')}
  <button onclick="addSw()">+ Add switch</button></div>`;
  h+=`<div class="card"><h2>Switch settings</h2><div class="row">
- <div><label>Name (sysname)</label><input value="${esc(sw.name)}" onchange="cur().name=clean(this.value)||cur().name;render()"></div>
+ <div><label>Name (sysname)</label><input maxlength="31" value="${esc(sw.name)}" onchange="cur().name=clean(this.value)||cur().name;render()"></div>
  <div><label>Model</label><select onchange="chModel(this.value)">${Object.keys(MODELS).map(m=>`<option value="${m}" ${m==sw.model?'selected':''}>${m} (${MODELS[m].pn})</option>`).join('')}</select></div>
- <button class="x" onclick="delSw()">Delete switch</button></div>
+ <button class="x" onclick="delSw()">Delete switch</button></div>${impHTML(sw)}
  <div class="row"><div><label>OOB IP (blank = not written)</label><input class="w${sw.oob.ip&&badIP(sw.oob.ip)?' bad':''}" value="${esc(sw.oob.ip)}" onchange="cur().oob.ip=this.value.trim();render()"></div>
  <div><label>OOB mask</label><input class="w${sw.oob.ip&&!isMask(sw.oob.mask)?' bad':''}" value="${esc(sw.oob.mask)}" onchange="cur().oob.mask=this.value.trim();render()"></div>
  <div><label>OOB gateway</label><input class="w${sw.oob.ip&&badIP(sw.oob.gw||'0.0.0.0')?' bad':''}" value="${esc(sw.oob.gw)}" onchange="cur().oob.gw=this.value.trim();render()"></div></div>
- <div class="row"><div><label>Management IP (VLAN 1)</label><input class="w${badIP(sw.mgmt.ip)?' bad':''}" value="${esc(sw.mgmt.ip)}" onchange="cur().mgmt.ip=this.value.trim();render()"></div>
- <div><label>Mask</label><input class="w${!isMask(sw.mgmt.mask)?' bad':''}" value="${esc(sw.mgmt.mask)}" onchange="cur().mgmt.mask=this.value.trim();render()"></div></div>
+ <div class="row"><div><label>Management IP (VLAN 1), or dhcp</label><input class="w${badIP(sw.mgmt.ip)&&!isDhcp(sw)?' bad':''}" value="${esc(sw.mgmt.ip)}" onchange="cur().mgmt.ip=this.value.trim();render()"></div>
+ <div><label>Mask</label><input class="w${!isDhcp(sw)&&!isMask(sw.mgmt.mask)?' bad':''}" value="${esc(sw.mgmt.mask)}" onchange="cur().mgmt.mask=this.value.trim();render()"></div></div>
  <h2 style="margin-top:12px">Other VLAN interfaces (routed, this switch only)</h2>
  <table><tr><th>VLAN</th><th>IP</th><th>Mask</th><th></th></tr>${sw.ifs.map((f,i)=>`<tr>
  <td><select onchange="cur().ifs[${i}].vlan=+this.value;render()">${vopts(f.vlan,false)}</select></td>
@@ -283,8 +309,8 @@ function render(){
  <button onclick="bulkAll()">Apply to all switches</button></div></div>
  ${checksCard(iss)}
  <div class="card"><h2>Generated startup config</h2><div class="row"><button class="p" onclick="dl(1)">Download this switch (.cfg)</button><button onclick="dl(0)">Download all switches (.zip)</button><button onclick="cp(this)">Copy</button></div>
- <pre id="cli">${esc(gen(sw))}</pre>
- <p class="mu">The AV UI comment blocks and QoS section are fixed text copied from real switch configs. Users, SNMP, HTTP/SSH and NTP settings are not generated. AV extras (PTP / AVB / 1500) are derived from each profile's template flags and can be overridden per port. Verify on one switch before rolling out.</p></div>`;
+ <pre id="cli">${esc(G)}</pre>
+ <p class="mu">The AV UI comment blocks and QoS section are fixed text copied from real switch configs. User accounts, SNMPv3, HTTP and NTP settings are not generated, except lines carried over from an imported file. AV extras (PTP / AVB / 1500) are derived from each profile's template flags and can be overridden per port. Verify on one switch before rolling out.</p></div>${srcCard(sw,G)}`;
  document.getElementById('app').innerHTML=h;wirePanel()}
 function setProf(p){
  if(PROFILES[p]){const d=PROFILES[p][0][0],gone=S.vlans.filter(v=>!PROFILES[p].some(x=>x[0]==v.id)).map(v=>v.id);
@@ -310,7 +336,7 @@ function vDel(i){const id=S.vlans[i].id;let n=0;S.sw.forEach(s=>s.ports.forEach(
 function addSw(){S.sw.push(mk('AV-SW'+(S.sw.length+1),DEF));cur2().mgmt.ip='192.168.1.'+(S.sw.length+1);S.cur=S.sw.length-1;render()}
 function cur2(){return S.sw[S.sw.length-1]}
 function delSw(){if(S.sw.length<2||!confirm('Delete this switch?'))return;S.sw.splice(S.cur,1);S.cur=0;render()}
-function chModel(m){const o=cur(),n=mk(o.name,m);n.oob=o.oob;n.mgmt=o.mgmt;n.ifs=o.ifs;n.ports.forEach((p,i)=>{if(o.ports[i])Object.assign(p,o.ports[i])});S.sw[S.cur]=n;render()}
+function chModel(m){const o=cur(),n=mk(o.name,m);n.oob=o.oob;n.mgmt=o.mgmt;n.ifs=o.ifs;if(o.src){n.src=o.src;n.keep=o.keep;n.keepOn=o.keepOn}n.ports.forEach((p,i)=>{if(o.ports[i])Object.assign(p,o.ports[i])});S.sw[S.cur]=n;render()}
 function pSet(i,k,v,q){const p=cur().ports[i];if(k=='desc')v=clean(v);p[k]=v;if(k=='vlan')p.tag=p.tag.filter(t=>t!=v);q?persist():render();if(q)document.getElementById('cli').textContent=gen(cur())}
 function pRst(i){const p=cur().ports[i];delete p.ptp;delete p.avb;delete p.mtu;render()}
 function tg(i,id){const t=cur().ports[i].tag,x=t.indexOf(id);x<0?t.push(id):t.splice(x,1);render()}
@@ -336,7 +362,11 @@ function gen(sw){
  if(v1off)L.push('no set mld-plus 1');
  mc.forEach(i=>L.push('set mld-plus '+i));
  L.push('vlan routing 1 1');ifv.forEach((f,i)=>L.push('vlan routing '+f.vlan+' '+(i+2)));
- L.push('exit','configure','no mvrp include factory-default-vlan','mvrp','snmp-server sysname "'+clean(sw.name).slice(0,255)+'"','no switchport mode auto',QOS);
+ // Lines from an imported file that SwitchConfig doesn't manage go back where they came from.
+ const K=sw.keepOn!==false&&sw.keep?sw.keep:{},A=S.access||accDefaults(),ac=accLines(A);
+ // Carried-over lines for anything the project's management access settings now control are dropped.
+ const ks=x=>(Array.isArray(x)?x:[]).filter(l=>!ac.owns(l));
+ L.push(...ks(K.vdb),'exit',...ks(K.pre),...ac.pre,'configure','no mvrp include factory-default-vlan','mvrp',...ks(K.conf),'snmp-server sysname "'+clean(sw.name).slice(0,31)+'"',...ac.conf,'no switchport mode auto',QOS);
  sw.ports.forEach((p,i)=>{L.push('interface '+S.prefix+(i+1),'service-policy in POLICY_AV');
   if(p.mode=='off')L.push('shutdown');
   else{const d=pdesc(p);if(d)L.push('description "'+d.slice(0,64)+'"');
@@ -348,11 +378,14 @@ function gen(sw){
     if(p.tag.length)L.push('vlan tagging '+rng(p.tag))}
    if(e.ptp)L.push('ptp clock e2e-transparent');
    if(e.avb)L.push('dot1as','mrp leavetime 500','mvrp','mmrp','msrp')}
-  L.push('exit')});
- for(let n=1;n<=(sw.ports.length>14?24:8);n++)L.push('interface lag '+n,'service-policy in POLICY_AV','exit');
- L.push('interface vlan 1','routing','ip address '+sw.mgmt.ip+' '+sw.mgmt.mask,'exit');
- ifv.forEach(f=>L.push('interface vlan '+f.vlan,'routing','ip address '+f.ip+' '+f.mask,'exit'));
- L.push('ip management vlan 1 '+sw.mgmt.ip+' '+sw.mgmt.mask,'exit');
+  L.push(...ks((K.ports||[])[i]),'exit')});
+ const nl=sw.ports.length>14?24:8,lg=K.lag||{},vf=K.vif||{},dh=isDhcp(sw);
+ for(let n=1;n<=nl;n++)L.push('interface lag '+n,'service-policy in POLICY_AV',...ks(lg[n]),'exit');
+ Object.keys(lg).map(Number).filter(n=>n>nl).sort((a,b)=>a-b).forEach(n=>L.push('interface lag '+n,...ks(lg[n]),'exit'));
+ L.push('interface vlan 1','routing',dh?'ip address dhcp':'ip address '+sw.mgmt.ip+' '+sw.mgmt.mask,...ks(vf[1]),'exit');
+ ifv.forEach(f=>L.push('interface vlan '+f.vlan,'routing','ip address '+f.ip+' '+f.mask,...ks(vf[f.vlan]),'exit'));
+ if(!dh)L.push('ip management vlan 1 '+sw.mgmt.ip+' '+sw.mgmt.mask);
+ L.push(...ks(K.tail),'exit');
  return L.join('\n')}
 function fname(t){return String(t).replace(/[^\w.-]+/g,'_').replace(/^_+|_+$/g,'')||'switch'}
 // Errors for these switches (or project-wide) must be confirmed before anything leaves the page.
@@ -379,11 +412,187 @@ function cp(btn){if(!okToExport([S.cur]))return;const t=gen(cur());
  const ok=()=>flash(btn,'Copied ✓'),fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();let r=false;try{r=document.execCommand('copy')}catch(e){}ta.remove();
   if(r)ok();else{const c=document.getElementById('cli');if(c)getSelection().selectAllChildren(c);flash(btn,'Copy blocked: text selected, press ⌘C')}};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
-function loadJ(el){const f=el.files[0];el.value='';if(!f)return;const r=new FileReader();
- r.onload=()=>{const old=S;try{const n=shape(JSON.parse(r.result));S=n;migrate();S.id=nid();if(!n.name||S.name=='Untitled project')S.name=clean(f.name.replace(/\.json$/i,''))||S.name;
-  SEL.clear();PAINT=null;CONFLICT=null;LASTK=null;render()}
-  catch(e){S=old;alert('Could not import “'+f.name+'”: '+(e instanceof SyntaxError?'it is not valid JSON':e.message)+'.\n\nYour current project was not changed.')}};
- r.onerror=()=>alert('Could not read “'+f.name+'”.');r.readAsText(f)}
+// CLI for SSH, Telnet and SNMP (M4250 CLI manual: ip ssh / telnet are Privileged EXEC, so they are
+// saved before "configure"; snmp-server commands are Global Config).
+function accLines(A){const pre=[],conf=[];
+ if(A.ssh=='on'){pre.push('ip ssh server enable');if(+A.sshPort&&+A.sshPort!=22)pre.push('ip ssh port '+(+A.sshPort));if(+A.sshTimeout&&+A.sshTimeout!=5)pre.push('sshcon timeout '+(+A.sshTimeout))}
+ else if(A.ssh=='off')pre.push('no ip ssh server enable');
+ if(A.telnet)pre.push((A.telnet=='off'?'no ':'')+'ip telnet server enable');
+ if(A.snmp){if(A.location)conf.push('snmp-server location "'+clean(A.location).slice(0,31)+'"');if(A.contact)conf.push('snmp-server contact "'+clean(A.contact).slice(0,31)+'"');
+  A.comms.forEach(c=>{if(c.name.trim())conf.push('snmp-server community '+c.name.trim()+' '+c.acc)});
+  A.traps.forEach(t=>{if(t.ip.trim()&&t.comm.trim())conf.push('snmp-server host '+t.ip.trim()+' traps version 2 '+t.comm.trim())})}
+ const owns=l=>(!!A.ssh&&/^(no )?ip ssh( server enable)?$|^(no )?ip ssh port( \d+)?$|^(no )?sshcon timeout( \d+)?$/.test(l))
+  ||(!!A.telnet&&/^(no )?ip telnet server enable$/.test(l))
+  ||(A.snmp&&/^(no )?snmp-server (community|location|contact|host)\b/.test(l));
+ return{pre,conf,owns}}
+function accHTML(){const A=S.access,opt=(v,o)=>o.map(([k,l])=>`<option value="${k}" ${v==k?'selected':''}>${l}</option>`).join(''),tri=[['','Leave unchanged'],['on','Enable'],['off','Disable']];
+ const cb=(c,f)=>f(c)?' bad':'';
+ return `<div class="card"><h2>Management access (all switches)</h2>
+ <div class="row"><div><label>SSH</label><select onchange="accSet('ssh',this.value)">${opt(A.ssh,tri)}</select></div>
+ ${A.ssh=='on'?`<div><label>SSH port</label><input class="s${cb(A.sshPort,v=>!(+v>=1&&+v<=65535&&Number.isInteger(+v)))}" value="${esc(A.sshPort)}" onchange="accSet('sshPort',this.value.trim())"></div>
+ <div><label>Idle timeout (min)</label><input class="s${cb(A.sshTimeout,v=>!(+v>=1&&+v<=160&&Number.isInteger(+v)))}" value="${esc(A.sshTimeout)}" onchange="accSet('sshTimeout',this.value.trim())"></div>`:''}
+ <div><label>Telnet</label><select onchange="accSet('telnet',this.value)">${opt(A.telnet,tri)}</select></div></div>
+ <label class="chk"><input type="checkbox" ${A.snmp?'checked':''} onchange="accSet('snmp',this.checked)"> Set SNMP (v1/v2c) on every switch</label>
+ ${A.snmp?`<div class="row"><div><label>Location</label><input maxlength="31" value="${esc(A.location)}" onchange="accSet('location',clean(this.value))"></div>
+ <div><label>Contact</label><input maxlength="31" value="${esc(A.contact)}" onchange="accSet('contact',clean(this.value))"></div></div>
+ <table><tr><th>Community</th><th>Access</th><th></th></tr>${A.comms.map((c,i)=>`<tr>
+ <td><input maxlength="30" class="${commBad(c.name,30)?'bad':''}" value="${esc(c.name)}" onchange="accRow('comms',${i},'name',this.value.trim())"></td>
+ <td><select onchange="accRow('comms',${i},'acc',this.value)">${opt(c.acc,[['ro','Read only'],['rw','Read and write']])}</select></td>
+ <td><button class="x" onclick="accDel('comms',${i})">✕</button></td></tr>`).join('')}</table>
+ <button onclick="accAdd('comms',{name:'',acc:'ro'})">+ Add community</button>
+ <table style="margin-top:10px"><tr><th>Send traps to (IP)</th><th>Community</th><th></th></tr>${A.traps.map((t,i)=>`<tr>
+ <td><input class="w${badIP(t.ip)?' bad':''}" value="${esc(t.ip)}" onchange="accRow('traps',${i},'ip',this.value.trim())"></td>
+ <td><input maxlength="20" class="${commBad(t.comm,20)?'bad':''}" value="${esc(t.comm)}" onchange="accRow('traps',${i},'comm',this.value.trim())"></td>
+ <td><button class="x" onclick="accDel('traps',${i})">✕</button></td></tr>`).join('')}</table>
+ <button onclick="accAdd('traps',{ip:'',comm:''})">+ Add trap receiver</button>`:''}
+ <p class="mu">“Leave unchanged” writes nothing, so the switch’s own setting, or a line carried over from an imported config, stays. Settings made here replace matching lines carried over from imported configs.${A.ssh=='on'?' SSH needs a host key on the switch: if <code>show ip ssh</code> lists none, run <code>crypto key generate rsa 2048</code> once in config mode.':''} SNMPv3 users aren’t set here; ones in imported configs are carried over. Community names are saved in this browser and in exported project files.</p></div>`}
+function commBad(n,max){n=String(n??'');return !n.length||n.length>max||/[\s"'?\\]/.test(n)}
+function accSet(k,v){S.access[k]=v;render()}
+function accRow(l,i,k,v){S.access[l][i][k]=v;render()}
+function accAdd(l,o){S.access[l].push(o);render()}
+function accDel(l,i){S.access[l].splice(i,1);render()}
+function isDhcp(w){return String(w.mgmt.ip).trim().toLowerCase()=='dhcp'}
+// Import: .json files open as projects; switch configs are parsed and wait for "new project" or "add".
+function loadJ(el){const fl=[...el.files];el.value='';if(!fl.length)return;const out=[];let left=fl.length;
+ const done=(i,t)=>{out[i]=t;if(--left)return;const errs=[],cfg=[];
+  fl.forEach((f,i)=>{const t=out[i];if(t==null)return errs.push(f.name+': it could not be read');
+   if(/\.json$/i.test(f.name)||/^\s*[\[{]/.test(t)){const e=importJSON(f,t);if(e)errs.push(f.name+': '+e)}
+   else try{cfg.push(parseCfg(t,f.name))}catch(e){errs.push(f.name+': '+e.message)}});
+  if(cfg.length)PEND=cfg;render();
+  if(errs.length)alert('Could not import:\n\n• '+errs.join('\n• ')+'\n\nYour current project was not changed.')};
+ fl.forEach((f,i)=>{const r=new FileReader();r.onload=()=>done(i,r.result);r.onerror=()=>done(i,null);r.readAsText(f)})}
+function importJSON(f,t){const old=S;try{const n=shape(JSON.parse(t));S=n;migrate();S.id=nid();if(S.name=='Untitled project')S.name=clean(f.name.replace(/\.json$/i,''))||S.name;
+  SEL.clear();PAINT=null;CONFLICT=null;LASTK=null;return null}catch(e){S=old;return e instanceof SyntaxError?'it is not valid JSON':e.message}}
+function plist(t){const o=[];String(t).split(',').forEach(x=>{const m=/^(\d+)(?:-(\d+))?$/.exec(x.trim());if(m)for(let i=+m[1];i<=+(m[2]||m[1])&&i<=4094;i++)o.push(i)});return o}
+// Global lines the generator always writes itself; an imported copy of them is dropped, not doubled.
+const OWN=new Set(['no mvrp include factory-default-vlan','mvrp','no switchport mode auto'].concat(QOS.split('\n').filter(l=>/^(classofservice |dot1as$|mmrp$|msrp$)/.test(l))));
+const OWNBLK=new Set((QOS.match(/^(class-map match-all|policy-map) \S+/gm)||[]).map(x=>x.split(' ').pop()));
+function parseCfg(text,file){
+ const raw=String(text).replace(/\r/g,'').split('\n'),W=[],av={};let model=null,desc=null;
+ raw.forEach(l=>{let m=/^!vlan:(\d+)(\{.*\})\s*$/.exec(l);if(m)try{av[+m[1]]=JSON.parse(m[2])}catch(e){}
+  if(m=/^!System Description\s+"(\S+)/.exec(l))desc=m[1];if(m=/^! .* \((M4250-\S+)\)\s*$/.exec(l))desc=desc||m[1]});
+ const L=raw.map(l=>l.trim()).filter(l=>l&&!l.startsWith('!')),ci=L.indexOf('configure');
+ if(ci<0||!L.some(l=>/^interface\s/.test(l)))throw new Error('it doesn’t look like a switch startup-config (no “configure” section with interfaces)');
+ let ei=L.lastIndexOf('exit');if(ei<=ci)ei=L.length;
+ const keep={vdb:[],pre:[],conf:[],tail:[],ports:[],lag:{},vif:{}},vl=new Set(),vn={},route=[],pb={},vif={},U=[];
+ let oob={ip:'',mask:'255.255.255.0',gw:'0.0.0.0'},name='',host='',prefix=null,mgmt=null,igmp1off=false,nIf=0,m;
+ for(let i=0;i<ci;i++){const l=L[i];
+  if(l=='vlan database'){for(i++;i<ci&&L[i]!='exit';i++){const x=L[i];
+    if(m=/^vlan ([\d,\-]+)$/.exec(x))plist(m[1]).forEach(v=>vl.add(v));
+    else if(m=/^vlan name (\d+) "?(.*?)"?$/.exec(x))vn[+m[1]]=m[2];
+    else if(m=/^vlan routing (\d+)(?: \d+)?$/.exec(x)){if(+m[1]!=1)route.push(+m[1])}
+    else if(/^(no )?set (igmp|mld)-plus( \d+)?$/.test(x)){if(x=='no set igmp-plus 1')igmp1off=true}
+    else keep.vdb.push(x)}}
+  else if(m=/^serviceport ip (\S+) (\S+)(?: (\S+))?$/.exec(l))oob={ip:m[1],mask:m[2],gw:m[3]||'0.0.0.0'};
+  else if(l!='serviceport protocol none')keep.pre.push(l)}
+ for(let i=ci+1;i<ei;i++){const l=L[i];
+  if(/^interface\s/.test(l)){const b=[];let j=i+1;for(;j<ei&&L[j]!='exit';j++)b.push(L[j]);const h=l.replace(/\s+/g,' ');i=j;
+   if(m=/^interface ((?:\d+\/)+)(\d+)$/.exec(h)){prefix=prefix||m[1];pb[+m[2]]=b;nIf++}
+   else if(m=/^interface lag (\d+)$/.exec(h)){const x=b.filter(y=>y!='service-policy in POLICY_AV');if(x.length)keep.lag[+m[1]]=x;nIf++}
+   else if(m=/^interface vlan (\d+)$/.exec(h)){vif[+m[1]]=b;nIf++}
+   else U.push([nIf,l],...b.map(y=>[nIf,y]),[nIf,'exit'])}
+  else if(m=/^(?:class-map(?: match-all| match-any)?|policy-map) (\S+)/.exec(l)){const b=[l];let d=1,j=i+1;
+   for(;j<ei&&d;j++){if(/^class /.test(L[j]))d++;else if(L[j]=='exit')d--;b.push(L[j])}i=j-1;if(!OWNBLK.has(m[1]))b.forEach(y=>U.push([nIf,y]))}
+  else if(OWN.has(l)){}
+  else if(m=/^snmp-server sysname "?(.*?)"?$/.exec(l))name=m[1];
+  else if(m=/^ip management vlan 1 (\S+) (\S+)$/.exec(l))mgmt=mgmt||{ip:m[1],mask:m[2]};
+  else{if(m=/^hostname "?(.*?)"?$/.exec(l))host=m[1];U.push([nIf,l])}}
+ U.forEach(([n,l])=>(n==nIf&&nIf?keep.tail:keep.conf).push(l));
+ // Management interface and routed VLANs.
+ const ipOf=b=>{for(const x of b||[]){if(x=='ip address dhcp')return{ip:'dhcp',mask:'255.255.255.0'};if(m=/^ip address (\S+) (\S+)$/.exec(x))return{ip:m[1],mask:m[2]}}return null};
+ const rest=b=>(b||[]).filter(x=>x!='routing'&&!/^ip address /.test(x));
+ if(vif[1]){mgmt=ipOf(vif[1])||mgmt;if(rest(vif[1]).length)keep.vif[1]=rest(vif[1])}
+ if(!mgmt){mgmt={ip:'dhcp',mask:'255.255.255.0'};W.push('No management address was found, so management is set to DHCP.')}
+ const ifs=[];Object.keys(vif).map(Number).filter(v=>v!=1).sort((a,b)=>(route.indexOf(a)+1||99)-(route.indexOf(b)+1||99)).forEach(v=>{const a=ipOf(vif[v]);
+  if(a&&a.ip!='dhcp'){ifs.push({vlan:v,ip:a.ip,mask:a.mask});if(rest(vif[v]).length)keep.vif[v]=rest(vif[v])}
+  else keep.tail.unshift('interface vlan '+v,...vif[v],'exit')});
+ // Model: from the file's description, else from the highest port number.
+ const top=Math.max(0,...Object.keys(pb).map(Number));
+ if(desc&&MODELS[desc])model=desc;
+ else{const c=Object.keys(MODELS).filter(k=>nports(k)==top);model=c[0]||Object.keys(MODELS).filter(k=>nports(k)>=top).sort((a,b)=>nports(a)-nports(b))[0]||'M4250-40G8XF-PoE+';
+  W.push((desc?'The file is from a '+desc+', which SwitchConfig doesn’t know. ':'The file doesn’t say which model it is. ')+'Using '+model+(c.length>1?' (also possible: '+c.slice(1).join(', ')+')':'')+'; change it in Switch settings if that’s wrong.')}
+ const np=nports(model);if(top>np)W.push('Ports '+(np+1)+'–'+top+' don’t exist on the '+model+' and were left out.');
+ const pf=prefix||'0/',ports=[];
+ for(let n=1;n<=np;n++){let pvid=1,v1='auto',off=false,d;const mem=new Set([1]),tag=new Set(),f={ptp:false,avb:false,mtu:false},kp=[],avb=[];
+  (pb[n]||[]).forEach(x=>{
+   if(x=='shutdown')off=true;else if(x=='no shutdown'||x=='service-policy in POLICY_AV'){}
+   else if(m=/^description "?(.*?)"?$/.exec(x))d=m[1];
+   else if(x=='mtu 1500')f.mtu=true;
+   else if(m=/^vlan pvid (\d+)$/.exec(x))pvid=+m[1];
+   else if(m=/^vlan participation (include|exclude|auto) ([\d,\-]+)$/.exec(x))plist(m[2]).forEach(v=>{if(m[1]=='include')mem.add(v);else{mem.delete(v);if(v==1)v1=m[1]}});
+   else if(m=/^vlan tagging ([\d,\-]+)$/.exec(x))plist(m[1]).forEach(v=>{tag.add(v);mem.add(v)});
+   else if(x=='ptp clock e2e-transparent')f.ptp=true;else if(x=='dot1as')f.avb=true;
+   else if(['mrp leavetime 500','mvrp','mmrp','msrp'].includes(x))avb.push(x);
+   else kp.push(x)});
+  if(!f.avb)kp.push(...avb);
+  let p;
+  if(off){p={mode:'off',vlan:1,v1:'auto',tag:[],desc:''};if(d)kp.unshift('description "'+d+'"')}
+  else if(tag.size){p={mode:'trunk',vlan:pvid,v1:'auto',tag:[...tag].sort((a,b)=>a-b),desc:''};
+   const x=[...mem].filter(v=>v!=pvid&&!tag.has(v)&&v!=1);if(x.length)W.push('Port '+pf+n+' was also an untagged member of VLAN '+x.join(', ')+'; only VLAN '+pvid+' stays untagged.')}
+  else{p={mode:'access',vlan:pvid,v1:v1=='exclude'?'exclude':'auto',tag:[],desc:''};
+   const x=[...mem].filter(v=>v!=pvid&&v!=1);if(x.length)W.push('Port '+pf+n+' was also an untagged member of VLAN '+x.join(', ')+'; only VLAN '+pvid+' is kept.')}
+  if(!off){p._f=f;p._d=d}
+  [p.vlan,...p.tag].forEach(v=>{if(v!=1&&!vl.has(v)){vl.add(v);W.push('VLAN '+v+' is used on port '+pf+n+' but not created in the VLAN database; it was added.')}});
+  ports.push(p);if(kp.length)keep.ports[n-1]=kp}
+ ifs.forEach(f=>{if(!vl.has(f.vlan)){vl.add(f.vlan)}});
+ const tpl=v=>{const a=av[v];let t=a&&(a.profileType||a.configProfileType);if(!t)return v==1?'Default':'Data';t=OLDN[t]||t;
+  if(!TF[t]){W.push('VLAN '+v+' uses an AV template SwitchConfig doesn’t know (“'+t+'”); Data is used instead.');return 'Data'}return t};
+ let v1tpl=tpl(1);if(v1tpl=='Data'&&!igmp1off)v1tpl='Default'; // same switch behaviour; avoids adding "no set igmp-plus 1"
+ const vlans=[...vl].filter(v=>v>1&&v<4094).sort((a,b)=>a-b).map((v,k)=>({id:v,name:clean(vn[v]||(av[v]&&av[v].profileName)||'VLAN'+v).slice(0,32),tpl:tpl(v),
+  color:/^#[0-9a-f]{6}$/i.test((av[v]||{}).color||'')?av[v].color:COL[k%COL.length]}));
+ const sw={name:clean(name||host||file.replace(/\.[^.]*$/,'').replace(/[-_]?startup[-_]?config$/i,''))||'Imported switch',model,oob,mgmt,ifs,ports,keep,keepOn:true,
+  src:{file,at:Date.now(),text:raw.join('\n'),warn:W}};
+ return{sw,vlans,v1tpl,prefix:pf}}
+// Port extras and descriptions are only stored when they differ from what SwitchConfig would choose.
+function finishImport(w){w.ports.forEach(p=>{if(p._f){const f=p._f;delete p._f;const a=eff(p);['ptp','avb','mtu'].forEach(k=>{if(a[k]!=f[k])p[k]=f[k]})}
+ if('_d' in p){const d=clean(p._d);delete p._d;p.desc=d&&d!==clean(autoDesc(p))?d:''}})}
+function impNew(){const R=PEND,vl=[];PEND=null;R.forEach(r=>r.vlans.forEach(v=>{if(!vl.some(y=>y.id==v.id))vl.push(v)}));vl.sort((a,b)=>a.id-b.id);
+ R.slice(1).forEach(r=>{if(r.prefix!=R[0].prefix)r.sw.src.warn.push('This file names interfaces '+r.prefix+'N but the project uses '+R[0].prefix+'N.');
+  if(r.v1tpl!=R[0].v1tpl)r.sw.src.warn.push('VLAN 1 uses '+r.v1tpl+' in this file; the project uses '+R[0].v1tpl+'.')});
+ S={ver:VER,id:nid(),name:R.length==1?R[0].sw.name:'Imported configs',prefix:R[0].prefix,profile:'Custom',v1tpl:R[0].v1tpl,vlans:vl,sw:R.map(r=>r.sw),cur:0};
+ S.sw.forEach(finishImport);migrate();SEL.clear();PAINT=null;CONFLICT=null;LASTK=null;render()}
+function impAdd(){const R=PEND,at=S.sw.length;PEND=null;
+ R.forEach(r=>{const W=r.sw.src.warn;
+  r.vlans.forEach(v=>{const e=S.vlans.find(y=>y.id==v.id);if(!e)S.vlans.push(v);else if(e.name!=v.name||e.tpl!=v.tpl)W.push('VLAN '+v.id+' is “'+v.name+'” ('+v.tpl+') in the file but “'+e.name+'” ('+e.tpl+') in this project; the project’s settings are used.')});
+  if(r.v1tpl!=S.v1tpl)W.push('VLAN 1 uses '+r.v1tpl+' in the file but '+S.v1tpl+' in this project; the project’s is used.');
+  if(r.prefix!=S.prefix)W.push('The file names interfaces '+r.prefix+'N but this project uses '+S.prefix+'N.');
+  S.sw.push(r.sw)});
+ S.profile='Custom';S.sw.slice(at).forEach(finishImport);migrate();S.cur=at;SEL.clear();PAINT=null;render()}
+function pendHTML(){if(!PEND)return '';return `<div class="note"><b>Import ${PEND.length==1?'a switch config':PEND.length+' switch configs'}:</b> ${PEND.map(r=>`${esc(r.sw.name)} <span class="mu">(${esc(r.sw.model)}, ${r.vlans.length} VLAN${r.vlans.length==1?'':'s'}, from ${esc(r.sw.src.file)})</span>`).join(', ')}
+ <div style="margin-top:8px"><button class="p" onclick="impNew()">Open as a new project</button><button onclick="impAdd()">Add to “${esc(S.name)}”</button><button onclick="PEND=null;render()">Cancel</button></div></div>`}
+function kept(K){K=K||{};const o=[],sec=(t,a)=>{if(a&&a.length)o.push('! '+t,...a)};
+ sec('VLAN database',K.vdb);sec('Before configure',K.pre);sec('Global',K.conf);
+ (K.ports||[]).forEach((a,i)=>sec('Port '+S.prefix+(i+1),a));Object.keys(K.lag||{}).forEach(n=>sec('LAG '+n,K.lag[n]));Object.keys(K.vif||{}).forEach(n=>sec('VLAN '+n+' interface',K.vif[n]));sec('End',K.tail);
+ return o}
+function impHTML(sw){if(!sw.src)return '';const k=kept(sw.keep),n=k.filter(l=>!l.startsWith('! ')).length;
+ return `<div class="imp"><b>Imported from ${esc(sw.src.file)}</b> <span class="mu">${esc(new Date(sw.src.at).toLocaleString())}</span>
+ ${sw.src.warn.length?`<ul class="iss">${sw.src.warn.map(w=>`<li class="warn"><b>Note</b>: ${esc(w)}</li>`).join('')}</ul>`:''}
+ ${n?`<label class="chk"><input type="checkbox" ${sw.keepOn!==false?'checked':''} onchange="cur().keepOn=this.checked;render()"> Carry over ${n} line${n>1?'s':''} from the file that SwitchConfig doesn’t manage, such as user accounts, SNMP, PoE and spanning-tree settings</label>
+ <div class="mu">Leave this on when updating a switch, or it loses those settings. They include password hashes and keys, which are saved in this browser and in exported project files.</div>
+ <details><summary>Show the carried-over lines</summary><pre>${esc(k.join('\n'))}</pre></details>`:''}</div>`}
+// Line diff of the imported file against the generated config (comments ignored).
+function dlines(t){return String(t).replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('!'))}
+function diff(a,b){let s=0,e=0;while(s<a.length&&s<b.length&&a[s]==b[s])s++;while(e<a.length-s&&e<b.length-s&&a[a.length-1-e]==b[b.length-1-e])e++;
+ const A=a.slice(s,a.length-e),B=b.slice(s,b.length-e),n=A.length,w=B.length+1,o=a.slice(0,s).map(x=>[0,x]);
+ if(n*w>12e6){A.forEach(x=>o.push([-1,x]));B.forEach(x=>o.push([1,x]))}
+ else{const D=new Uint32Array((n+1)*w);for(let i=n-1;i>=0;i--)for(let j=w-2;j>=0;j--)D[i*w+j]=A[i]==B[j]?D[(i+1)*w+j+1]+1:Math.max(D[(i+1)*w+j],D[i*w+j+1]);
+  let i=0,j=0;while(i<n&&j<w-1){if(A[i]==B[j]){o.push([0,A[i++]]);j++}else if(D[(i+1)*w+j]>=D[i*w+j+1])o.push([-1,A[i++]]);else o.push([1,B[j++]])}
+  while(i<n)o.push([-1,A[i++]]);while(j<w-1)o.push([1,B[j++]])}
+ return moved(o.concat(a.slice(a.length-e).map(x=>[0,x])))}
+// A line removed and added again inside the same block only changed position, which the switch ignores.
+function moved(o){let ctx='';const k=o.map(x=>{if(x[0]<=0&&/^(interface |vlan database$|configure$|class-map|policy-map)/.test(x[1]))ctx=x[1];return ctx+'\n'+x[1]}),add={};
+ o.forEach((x,i)=>{if(x[0]>0)(add[k[i]]=add[k[i]]||[]).push(i)});
+ o.forEach((x,i)=>{const a=x[0]<0&&add[k[i]];if(a&&a.length){o[a.shift()][0]=3;x[0]=3}});return o}
+let DIFFC={};
+function diffHTML(ops){const show=new Set(),ad=ops.filter(x=>x[0]==1).length,rm=ops.filter(x=>x[0]<0).length,mv=ops.filter(x=>x[0]==3).length/2;ops=ops.filter(x=>x[0]!=3);
+ if(!ad&&!rm)return '<p class="ok">✓ The generated config has exactly the same commands as the imported file.</p>';
+ ops.forEach((x,i)=>{if(x[0])for(let k=i-2;k<=i+2;k++)show.add(k)});let h='',last=-9,ctx='start of file';
+ ops.forEach((x,i)=>{if(x[0]<=0&&/^(interface |vlan database$|configure$|class-map|policy-map)/.test(x[1]))ctx=x[1];if(!show.has(i))return;
+  if(i!=last+1)h+=`<div class="dh">${esc(ctx)}</div>`;last=i;h+=`<div class="${x[0]>0?'da':x[0]<0?'dr':''}">${x[0]>0?'+':x[0]<0?'−':' '} ${esc(x[1])}</div>`});
+ return `<p class="mu"><b style="color:#2f855a">${ad} line${ad==1?'':'s'} added</b>, <b style="color:#c0392b">${rm} removed</b>. Comment lines are ignored${mv?`, and ${mv} line${mv==1?' that only moved':'s that only moved'} within ${mv==1?'its':'their'} block ${mv==1?'is':'are'} not shown`:''}.</p><div class="diff">${h}</div>`}
+function srcCard(sw,g){if(!sw.src)return '';const k=sw.src.at+'|'+g;if(DIFFC.k!==k)DIFFC={k,v:diffHTML(diff(dlines(sw.src.text),dlines(g)))};
+ return `<div class="card"><h2>Changes from the imported file</h2><p class="mu">What loading the generated config would change compared with <b>${esc(sw.src.file)}</b>: red lines are only in the file, green lines are new.</p>${DIFFC.v}
+ <details><summary>Show the imported file</summary><pre>${esc(sw.src.text)}</pre></details></div>`}
 S=load()||init();
 try{shape(S);migrate()}catch(e){S=init()}
 render();
