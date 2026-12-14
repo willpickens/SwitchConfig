@@ -23,6 +23,20 @@ th{font-size:12px;color:var(--mu)}.sc{overflow-x:auto}
 .mu{color:var(--mu);font-size:12px}
 pre{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:10px;overflow:auto;max-height:420px;font-size:12px}
 .w{width:130px}.s{width:70px}
+.panel{display:inline-flex;max-width:100%;flex-wrap:wrap;gap:16px;padding:12px 14px;background:#2b2f36;border-radius:8px;user-select:none}
+.pg{display:flex;flex-direction:column;gap:4px}.pgl{font-size:11px;color:#b5bcc7}
+.pgr{display:flex;flex-wrap:wrap;gap:4px;row-gap:10px}.pc{display:flex;flex-direction:column;gap:4px}.pc:nth-child(4n+1):not(:first-child){margin-left:8px}
+.pt{position:relative;width:44px;height:40px;border:2px solid #5a616c;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:12px;line-height:1.15;overflow:hidden;background-color:#3a3f47;color:#e8eaed}
+.pt small{font-size:10px;opacity:.85}.pt.sfp{border-radius:1px;border-width:3px;border-style:double}
+.pt:has(.pb){padding-bottom:7px}
+.pt.off{opacity:.55;background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(0,0,0,.35) 4px 6px)}
+.pt.sel{outline:2px solid #fff;box-shadow:0 0 0 5px var(--ac)}.pt.ghost{visibility:hidden}
+.pb{position:absolute;left:0;right:0;bottom:0;height:7px;display:flex;border-top:1px solid #0006}.pb i{flex:1}
+.swb{display:inline-flex;align-items:center;gap:6px}.swb.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.dot{width:12px;height:12px;border-radius:3px;border:1px solid var(--bd);display:inline-block;flex:none}
+.chip.mix{background:linear-gradient(90deg,var(--ac2) 50%,var(--card) 50%);border-style:dashed;border-color:var(--ac)}
+button.chip{cursor:pointer;padding:2px 8px}button.chip:disabled{opacity:.4;cursor:default}
+.ed{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
 </style></head><body>
 <header><h1>M4250 Offline Config Editor</h1>
 <button onclick="saveJ()">Save project</button>
@@ -87,8 +101,57 @@ function fl(id){return TF[vinfo(id).tpl]||[0,0,0,0]}
 function members(p){return p.mode=='trunk'?[p.vlan,...p.tag]:[p.vlan]}
 function eff(p){const m=members(p),a=k=>m.some(i=>fl(i)[k]);return{ptp:p.ptp??!!a(1),avb:p.avb??!!a(2),mtu:p.mtu??!!a(3)}}
 function autoDesc(p){if(p.mode=='off'||p.vlan==1)return '';const v=vinfo(p.vlan);return 'VID:'+v.id+','+v.name+','+v.tpl}
+// ---- Port map: visual front panel ----
+let SEL=new Set(),PAINT=null,DRAG=null;
+function vcol(id){return id==1?'#3a3f47':(S.vlans.find(v=>v.id==id)||{}).color||'#888'}
+function ink(h){const n=parseInt(h.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000>150?'#111':'#fff'}
+function ptip(p,i,t){const v=x=>x+' '+vinfo(x).name;
+ return S.prefix+(i+1)+' · '+t+'\n'+(p.mode=='off'?'Disabled':p.mode=='access'?'Access: '+v(p.vlan):'Trunk\nNative: '+v(p.vlan)+'\nTagged: '+(p.tag.length?p.tag.map(v).join(', '):'none'))+(p.desc?'\n'+p.desc:'')}
+function portCell(sw,i){const p=sw.ports[i],t=ptype(sw.model,i),bg=p.mode=='off'?'#3a3f47':vcol(p.vlan);
+ const bar=p.mode=='trunk'&&p.tag.length?`<span class="pb">${p.tag.map(x=>`<i style="background:${vcol(x)}"></i>`).join('')}</span>`:'';
+ return `<div class="pt ${/SFP/.test(t)?'sfp':''} ${p.mode} ${SEL.has(i)?'sel':''}" data-i="${i}" style="background-color:${bg};color:${ink(bg)}" title="${esc(ptip(p,i,t))}"><b>${i+1}</b><small>${p.mode=='trunk'?'T'+(p.vlan!=1?' '+p.vlan:''):p.mode=='off'?'off':p.vlan}</small>${bar}</div>`}
+function panelHTML(sw){let s=0;
+ return `<div class="panel">${MODELS[sw.model].segs.map(([n,t])=>{const c=[];
+  for(let k=0;k<n;k+=2)c.push(`<div class="pc">${portCell(sw,s+k)}${k+1<n?portCell(sw,s+k+1):'<div class="pt ghost"></div>'}</div>`);
+  const lab=`${t} · ${s+1}${n>1?'–'+(s+n):''}`;s+=n;return `<div class="pg"><div class="pgl">${lab}</div><div class="pgr">${c.join('')}</div></div>`}).join('')}</div>`}
+function mapCard(sw){
+ const all=[{id:1,name:'Default',color:''}].concat(S.vlans);
+ const pal=all.map(v=>{const u=sw.ports.filter(p=>p.mode!='off'&&p.vlan==v.id).length,t=sw.ports.filter(p=>p.mode=='trunk'&&p.tag.includes(v.id)).length;
+  return `<button class="swb ${PAINT==v.id?'on':''}" onclick="setPaint(${v.id})" title="${PAINT==v.id?'Stop painting':'Paint: click or drag ports to make them access ports on this VLAN'}"><span class="dot" style="background:${v.color||vcol(1)}"></span>${v.id} ${esc(v.name)} <span class="mu">${u}U${t?' · '+t+'T':''}</span></button>`}).join('');
+ return `<div class="card"><h2>Port map</h2><div class="row" style="align-items:center">${pal}</div>
+ <p class="mu">${PAINT!=null?`<b>Painting VLAN ${PAINT}.</b> Click or drag across ports to make them access ports on it. Click the VLAN again or press Esc to stop.`:'Click a port to select it; drag or Shift/⌘-click to select several, then set their VLANs below. Click a VLAN above to paint access ports with it.'} U = untagged ports, T = tagged on trunks. The stripe under a port shows its tagged VLANs.</p>
+ <div class="sc">${panelHTML(sw)}</div>${selEditor(sw)}</div>`}
+function selEditor(sw){
+ if(!SEL.size)return `<div class="row" style="margin-top:10px"><button onclick="selAll()">Select all ports</button></div>`;
+ const ix=[...SEL].sort((a,b)=>a-b),ps=ix.map(i=>sw.ports[i]),same=f=>ps.every(p=>f(p)===f(ps[0]))?f(ps[0]):null;
+ const m=same(p=>p.mode),v=same(p=>p.vlan);
+ const mo=[['access','Access'],['trunk','Trunk'],['off','Disabled']].map(([k,l])=>`<option value="${k}" ${m==k?'selected':''}>${l}</option>`).join('');
+ const tags=[{id:1,name:'Default',color:''}].concat(S.vlans).map(x=>{const n=ps.filter(p=>p.mode=='trunk'&&p.tag.includes(x.id)).length;
+  return `<button class="chip ${n==ps.length?'on':n?'mix':''}" ${v==x.id?'disabled title="Untagged (native) on these ports"':''} onclick="selTag(${x.id})"><span class="dot" style="background:${x.color||vcol(1)}"></span>${x.id} ${esc(x.name)}</button>`}).join('');
+ return `<div class="ed"><h2>${ix.length==1?'Port '+S.prefix+(ix[0]+1):ix.length+' ports selected'} <span class="mu">(${rng(ix.map(i=>i+1))})</span></h2>
+ <div class="row"><div><label>Mode</label><select onchange="selSet('mode',this.value)">${m==null?'<option selected disabled>Mixed</option>':''}${mo}</select></div>
+ ${m=='off'?'':`<div><label>${m=='access'?'Access VLAN (untagged)':'Native / untagged VLAN'}</label><select onchange="selSet('vlan',+this.value)">${v==null?'<option selected disabled>Mixed</option>':''}${vopts(v,true)}</select></div>`}
+ ${ix.length==1&&m!='off'?`<div><label>Description</label><input value="${esc(ps[0].desc)}" placeholder="${esc(autoDesc(ps[0]))}" onchange="pSet(${ix[0]},'desc',this.value)"></div>`:''}
+ <button onclick="selAll()">Select all</button><button onclick="SEL.clear();render()">Clear selection</button></div>
+ ${m=='off'?'':`<label>Tagged VLANs (adding one makes the port a trunk)</label><div>${tags}</div>`}</div>`}
+function selSet(k,v){SEL.forEach(i=>{const p=cur().ports[i];p[k]=v;if(k=='vlan')p.tag=p.tag.filter(t=>t!=v)});render()}
+function selTag(id){const ps=[...SEL].map(i=>cur().ports[i]).filter(p=>p.mode!='off'),all=ps.every(p=>p.mode=='trunk'&&p.tag.includes(id));
+ ps.forEach(p=>{if(all)p.tag=p.tag.filter(t=>t!=id);else if(p.vlan!=id&&!(p.mode=='trunk'&&p.tag.includes(id))){if(p.mode!='trunk')p.tag=[];p.mode='trunk';p.tag.push(id)}});render()}
+function selAll(){cur().ports.forEach((_,i)=>SEL.add(i));PAINT=null;render()}
+function setPaint(id){PAINT=PAINT==id?null:id;if(PAINT!=null)SEL.clear();render()}
+function paintPort(i,el){const p=cur().ports[i];p.mode='access';p.vlan=PAINT;p.tag=[];el.style.backgroundColor=vcol(PAINT);el.style.color=ink(vcol(PAINT))}
+function wirePanel(){const pn=document.querySelector('.panel');if(!pn)return;
+ pn.onmousedown=e=>{const el=e.target.closest('.pt[data-i]');if(!el)return;e.preventDefault();const i=+el.dataset.i;
+  if(PAINT!=null){DRAG={paint:1};paintPort(i,el);return}
+  const add=e.shiftKey||e.metaKey||e.ctrlKey;
+  if(!add){SEL.clear();pn.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))}
+  DRAG={on:!(add&&SEL.has(i))};selOne(i,el)};
+ pn.onmouseover=e=>{if(!DRAG)return;const el=e.target.closest('.pt[data-i]');if(el)DRAG.paint?paintPort(+el.dataset.i,el):selOne(+el.dataset.i,el)}}
+function selOne(i,el){DRAG.on?SEL.add(i):SEL.delete(i);el.classList.toggle('sel',DRAG.on)}
+document.addEventListener('mouseup',()=>{if(DRAG){DRAG=null;render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(PAINT!=null||SEL.size)&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){PAINT=null;SEL.clear();render()}});
 function render(){
- persist();const sw=cur();
+ persist();const sw=cur();SEL.forEach(i=>{if(i>=sw.ports.length)SEL.delete(i)});
  let h=`<div class="card"><h2>Global VLAN profile (applies to all switches)</h2><div class="row">
  <div><label>Preset</label><select onchange="setProf(this.value)">${Object.keys(PROFILES).map(p=>`<option ${p==S.profile?'selected':''}>${p}</option>`).join('')}<option ${S.profile=='Custom'?'selected':''}>Custom</option></select></div>
  <div><label>Interface prefix</label><input class="s" value="${S.prefix}" onchange="S.prefix=this.value;render()"></div>
@@ -100,7 +163,7 @@ function render(){
  <td><select onchange="vEdit(${i},'tpl',this.value)">${topts(v.tpl)}</select>${WARN[v.tpl]?`<div class="mu">${WARN[v.tpl]}</div>`:''}</td>
  <td><button class="x" onclick="vDel(${i})">✕</button></td></tr>`).join('')}</table>
  <button onclick="vAdd()">+ Add VLAN</button></div>
- <div class="tabs">${S.sw.map((s,i)=>`<button class="${i==S.cur?'on':''}" onclick="S.cur=${i};render()">${esc(s.name)}</button>`).join('')}
+ <div class="tabs">${S.sw.map((s,i)=>`<button class="${i==S.cur?'on':''}" onclick="S.cur=${i};SEL.clear();render()">${esc(s.name)}</button>`).join('')}
  <button onclick="addSw()">+ Add switch</button></div>`;
  h+=`<div class="card"><h2>Switch settings</h2><div class="row">
  <div><label>Name (sysname)</label><input value="${esc(sw.name)}" onchange="cur().name=this.value;render()"></div>
@@ -118,7 +181,8 @@ function render(){
  <td><input class="w" value="${f.mask}" onchange="cur().ifs[${i}].mask=this.value;render()"></td>
  <td><button class="x" onclick="cur().ifs.splice(${i},1);render()">✕</button></td></tr>`).join('')}</table>
  <button onclick="cur().ifs.push({vlan:S.vlans[0].id,ip:'10.0.0.2',mask:'255.255.255.0'});render()">+ Add VLAN interface</button></div>
- <div class="card"><h2>Ports</h2><div class="sc"><table><tr><th>Port</th><th>Type</th><th>Mode</th><th>Access / native VLAN</th><th>Tagged VLANs (trunk)</th><th>AV extras</th><th>Description</th></tr>
+ ${mapCard(sw)}
+ <div class="card"><h2>Port table</h2><div class="sc"><table><tr><th>Port</th><th>Type</th><th>Mode</th><th>Access / native VLAN</th><th>Tagged VLANs (trunk)</th><th>AV extras</th><th>Description</th></tr>
  ${sw.ports.map((p,i)=>{const e=eff(p),ov=p.ptp!==undefined||p.avb!==undefined||p.mtu!==undefined;
  const ids=(p.vlan!=1?[1]:[]).concat(S.vlans.map(v=>v.id).filter(v=>v!=p.vlan));
  return `<tr><td>${S.prefix}${i+1}</td><td class="mu">${ptype(sw.model,i)}</td>
@@ -133,7 +197,7 @@ function render(){
  <div class="card"><h2>Generated startup config</h2><div class="row"><button class="p" onclick="dl(1)">Download this switch (.cfg)</button><button onclick="dl(0)">Download each switch</button><button onclick="cp()">Copy</button></div>
  <pre id="cli">${esc(gen(sw))}</pre>
  <p class="mu">The AV UI comment blocks and QoS section are copied from your real configs. Users, SNMP, HTTP/SSH and NTP settings are not generated. AV extras (PTP / AVB / 1500) are derived from each profile's template flags and can be overridden per port. Verify on one switch before rolling out.</p></div>`;
- document.getElementById('app').innerHTML=h}
+ document.getElementById('app').innerHTML=h;wirePanel()}
 function setProf(p){S.profile=p;if(PROFILES[p]){S.vlans=PROFILES[p].map(mkv);fix()}render()}
 function fix(){const ids=[1].concat(S.vlans.map(v=>v.id)),d=S.vlans[0]?S.vlans[0].id:1;S.sw.forEach(s=>{s.ports.forEach(p=>{if(!ids.includes(p.vlan))p.vlan=d;p.tag=p.tag.filter(t=>ids.includes(t))});s.ifs=s.ifs.filter(f=>ids.includes(f.vlan))})}
 function vEdit(i,k,v){S.vlans[i][k]=v;S.profile='Custom';fix();render()}
